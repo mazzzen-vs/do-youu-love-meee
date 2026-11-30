@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Miraa, Do You Love Me? ❤️</title>
+
+  <!-- Google Fonts: Poppins & Inter for clean modern UI, Pacifico for romantic script, JetBrains Mono for Embedded C accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Pacifico&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-midnight: #0c0511;
+      --bg-burgundy: #2a091c;
+      --bg-crimson: #450b29;
+      --rose-glow: #ff2e63;
+      --rose-soft: #ff7597;
+      --gold-warm: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      font-family: 'Poppins', 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(159, 18, 57, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 82% 82%, rgba(190, 24, 93, 0.32) 0%, transparent 52%),
+        radial-gradient(circle at center, var(--bg-burgundy) 0%, var(--bg-midnight) 100%);
+      color: #fff1f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .font-script {
+      font-family: 'Pacifico', cursive;
+    }
+
+    /* Subtle PCB Circuit-Board Trace Background Overlay */
+    .pcb-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+      background-image: url("data:image/svg+xml,%3Csvg width='260' height='260' viewBox='0 0 260 260' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40H65L85 60H150' stroke='%23ff7597' stroke-opacity='0.28' stroke-width='1.1'/%3E%3Ccircle cx='150' cy='60' r='3' stroke='%23ff7597' stroke-opacity='0.45' stroke-width='1.1'/%3E%3Cpath d='M260 110H205L185 90H120' stroke='%23ff2e63' stroke-opacity='0.24' stroke-width='1.1'/%3E%3Ccircle cx='120' cy='90' r='2.8' fill='%23ff2e63' fill-opacity='0.35'/%3E%3Cpath d='M35 260V195L55 175V120' stroke='%23fda4af' stroke-opacity='0.22' stroke-width='1'/%3E%3Ccircle cx='55' cy='120' r='3' stroke='%23fda4af' stroke-opacity='0.4' stroke-width='1'/%3E%3Cpath d='M220 0V55L195 80V145L175 165H110' stroke='%23ff7597' stroke-opacity='0.2' stroke-width='1'/%3E%3Ccircle cx='110' cy='165' r='2.8' stroke='%23ff7597' stroke-opacity='0.38' stroke-width='1'/%3E%3Cpath d='M0 215H90L115 240H260' stroke='%23fbbf24' stroke-opacity='0.14' stroke-width='1'/%3E%3Ccircle cx='90' cy='215' r='2.5' fill='%23fbbf24' fill-opacity='0.28'/%3E%3C/svg%3E");
+      background-size: 260px 260px;
+    }
+
+    /* Dark Frosted Glass Main Card */
+    .glass-card {
+      background: rgba(22, 8, 25, 0.76);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 117, 151, 0.3);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(255, 46, 99, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease, background 0.4s ease;
+    }
+
+    .glass-card.celebrating {
+      background: rgba(24, 8, 27, 0.85);
+      border-color: rgba(255, 117, 151, 0.48);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.8),
+        0 0 70px rgba(255, 46, 99, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    /* Glowing Circular Photo Frame with Rose-Gold/Pink Pulse Ring */
+    @keyframes ringPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 3px rgba(255, 228, 236, 0.9),
+          0 0 0 8px rgba(255, 46, 99, 0.34),
+          0 0 30px rgba(255, 46, 99, 0.48);
+      }
+      50% {
+        box-shadow:
+          0 0 0 3px rgba(255, 255, 255, 1),
+          0 0 0 14px rgba(251, 191, 36, 0.16),
+          0 0 44px rgba(255, 46, 99, 0.72);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.1); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.07); }
+      70% { transform: scale(1); }
+    }
+
+    .photo-frame {
+      animation: ringPulse 2.8s infinite ease-in-out;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-frame.celebrating-pulse {
+      animation: ringPulse 2s infinite ease-in-out, heartbeat 1.55s infinite ease-in-out;
+    }
+
+    /* Miraa's Portrait Framing */
+    .miraa-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    /* Glowing Rose Text */
+    .glow-text {
+      text-shadow: 0 2px 22px rgba(255, 46, 99, 0.58);
+    }
+
+    /* Vibrant Rose-Pink Yes Button */
+    .btn-yes {
+      background: linear-gradient(135deg, #ff2e63 0%, #ff6584 100%);
+      box-shadow:
+        0 10px 28px rgba(255, 46, 99, 0.48),
+        0 0 18px rgba(255, 101, 132, 0.38);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease;
+    }
+
+    .btn-yes:hover {
+      box-shadow:
+        0 14px 38px rgba(255, 46, 99, 0.7),
+        0 0 28px rgba(255, 101, 132, 0.55);
+      filter: brightness(1.06);
+    }
+
+    /* Runaway No Button */
+    .btn-no {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffe4ec;
+      border: 1px solid rgba(255, 117, 151, 0.38);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      transition:
+        left 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.18s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-no:hover {
+      background: rgba(255, 46, 99, 0.18);
+      border-color: rgba(255, 117, 151, 0.72);
+    }
+
+    /* Smooth Entrance Animation */
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Pop-in Animation for Background "I love you" Stamps */
+    @keyframes popInLove {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.25) rotate(var(--rot, 0deg));
+      }
+      70% {
+        opacity: 0.94;
+        transform: translate(-50%, -50%) scale(1.1) rotate(var(--rot, 0deg));
+      }
+      100% {
+        opacity: 0.86;
+        transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
+      }
+    }
+
+    .love-stamp {
+      position: fixed;
+      pointer-events: none;
+      white-space: nowrap;
+      font-weight: 700;
+      text-shadow: 0 0 16px rgba(255, 46, 99, 0.6);
+      animation: popInLove 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    /* Rising Ambient Hearts */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: var(--max-opacity, 0.55);
+      }
+      85% {
+        opacity: var(--max-opacity, 0.55);
+      }
+      100% {
+        transform: translateY(-115vh) scale(1.22) rotate(24deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -48px;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      will-change: transform, opacity;
+    }
+
+    /* Upward Floating Tap-Burst Items ("I love you ❤️" & Hearts on Tap) */
+    @keyframes tapFloatUp {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+      }
+      22% {
+        opacity: 1;
+        transform: translate(-50%, -75%) scale(1.08) rotate(var(--rot, 0deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--drift-x, 0px)), -215px) scale(0.95) rotate(var(--rot, 0deg));
+      }
+    }
+
+    .tap-burst-item {
+      position: fixed;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 45;
+      font-weight: 700;
+      text-shadow: 0 2px 16px rgba(255, 46, 99, 0.75);
+      animation: tapFloatUp 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    /* Confetti Heart Explosion */
+    @keyframes burstParticle {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.4) rotate(var(--rot));
+      }
+    }
+
+    .burst-item {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: burstParticle 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Embedded C Code Badge Styling */
+    .c-code-badge {
+      background: rgba(10, 4, 15, 0.85);
+      border: 1px solid rgba(255, 117, 151, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Embedded Circuit-Board Trace Layer -->
+  <div class="pcb-overlay" aria-hidden="true"></div>
+
+  <!-- Background Ambient Hearts & Sparkles Layer -->
+  <div id="ambient-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- Celebration Flood Layer ("I love you ❤️" & "I love you, Miraa 💖" texts behind the card) -->
+  <div id="love-flood-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+  <!-- Interactive Tap-Burst Layer (Spawns hearts & "I love you ❤️" wherever tapped/clicked) -->
+  <div id="tap-burst-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-30"></div>
+
+  <!-- Main Centered Frosted-Glass Romantic Card -->
+  <main id="main-card" class="glass-card relative z-20 w-[92%] max-w-md rounded-3xl px-6 py-7 sm:px-8 sm:py-9 text-center mx-auto">
+
+    <!-- Circular Glowing Portrait Frame of Miraa -->
+    <div class="flex justify-center mb-5">
+      <div id="photo-frame" class="photo-frame relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-gradient-to-br from-rose-950 to-pink-900 flex items-center justify-center">
+        <img
+          id="miraa-photo"
+          src="WhatsApp Image 2026-11-20 at 2.47.30 AM.jpeg"
+          alt="Miraa"
+          class="miraa-portrait"
+          onerror="this.style.display='none'; document.getElementById('fallback-heart-badge').classList.remove('hidden');"
+        />
+        <!-- Fallback Romantic SVG if local image path isn't alongside the HTML -->
+        <div id="fallback-heart-badge" class="hidden w-full h-full flex items-center justify-center p-3">
+          <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="#2c0b1e" />
+            <path d="M50 78C50 78 22 60 22 40.5C22 31.8 28.8 25.5 37.2 25.5C42.5 25.5 47 28.1 50 32.2C53 28.1 57.5 25.5 62.8 25.5C71.2 25.5 78 31.8 78 40.5C78 60 50 78 50 78Z" fill="#ff2e63" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- SCREEN 1: THE QUESTION CARD                                            -->
+    <!-- ====================================================================== -->
+    <div id="question-view">
+      <!-- Monospace Embedded Interrupt Status Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 mb-3.5">
+        <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+        <span class="font-mono-code text-[11px] sm:text-xs font-semibold tracking-wider text-rose-200">
+          ISR_0x01 // HIGHEST PRIORITY
+        </span>
+      </div>
+
+      <!-- Main Heading -->
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug mb-2.5 glow-text">
+        <span class="text-rose-400">Miraa</span>, do you love me? ❤️
+      </h1>
+
+      <!-- Subtitle -->
+      <p id="subtitle-text" class="text-rose-200/80 text-xs sm:text-sm font-medium min-h-[2.25rem] mb-7 px-1 leading-relaxed transition-all duration-200">
+        Warning: Clicking "No" triggers a non-maskable runaway interrupt.
+      </p>
+
+      <!-- Action Buttons Side by Side -->
+      <div id="buttons-wrapper" class="flex items-center justify-center gap-4 sm:gap-5 min-h-[58px]">
+        <button
+          id="yes-btn"
+          type="button"
+          class="btn-yes text-white font-bold text-base sm:text-lg px-8 py-3 rounded-full cursor-pointer focus:outline-none relative z-30"
+        >
+          Yes 💖
+        </button>
+
+        <button
+          id="no-btn"
+          type="button"
+          class="btn-no font-semibold text-sm sm:text-base px-6 py-3 rounded-full cursor-pointer focus:outline-none z-40"
+        >
+          No 🙈
+        </button>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- SCREEN 2: FULL-SCREEN "I LOVE YOU" & HEARTS CELEBRATION                -->
+    <!-- ====================================================================== -->
+    <div id="celebration-view" class="hidden animate-fade-up">
+      <!-- Interrupt Serviced Status Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/35 mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-mono-code text-[11px] font-semibold tracking-wider text-rose-200">
+          SYS_LOCKED // HEARTBEAT_SYNCED
+        </span>
+      </div>
+
+      <!-- Celebration Heading -->
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white glow-text mb-3.5 leading-snug">
+        I Love You, <span class="text-rose-400">Miraa</span>! ❤️
+      </h2>
+
+      <!-- Inner Glass Card for Embedded Systems Engineer Love Message -->
+      <div class="bg-white/[0.06] border border-rose-300/25 rounded-2xl p-4 sm:p-5 shadow-inner mb-3.5 backdrop-blur-md text-left">
+        <p class="text-rose-50/95 text-xs sm:text-sm font-normal leading-relaxed space-y-2.5">
+          <span class="block text-rose-300 font-semibold">
+            From an Embedded Systems Engineer to the heart running my whole system:
+          </span>
+          <span class="block">
+            You are my highest-priority interrupt—the moment you appear, every other task in my world pauses for you. You are the crystal oscillator keeping my heartbeat steady, and the one <code class="font-mono-code text-rose-300 text-xs">while(1)</code> infinite loop I never want to break out of.
+          </span>
+          <span class="block font-semibold text-rose-200 pt-0.5">
+            Zero latency, 100% uptime, forever bound to you, Miraa. ❤️
+          </span>
+        </p>
+      </div>
+
+      <!-- Sleek Dark-Glass Embedded C Code Snippet Badge -->
+      <div class="c-code-badge rounded-xl px-3.5 py-2.5 mb-3 overflow-x-auto text-left">
+        <code class="font-mono-code text-[11px] sm:text-xs leading-relaxed block whitespace-nowrap">
+          <span class="text-pink-400 font-semibold">while</span><span class="text-rose-100">(</span><span class="text-amber-300">1</span><span class="text-rose-100">) { </span><span class="text-rose-300 font-semibold">love</span><span class="text-rose-100">(Miraa); </span><span class="text-rose-300/60 italic">// Hard real-time, non-preemptive ❤️</span><span class="text-rose-100"> }</span>
+        </code>
+      </div>
+
+      <p class="text-[11px] text-rose-200/60">
+        Tap anywhere on the screen for extra love bursts ✨
+      </p>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      // Playful Embedded-Flavored Dodge Phrases for the "No 🙈" Button
+      const NO_DODGE_PHRASES = [
+        "No 🙈",
+        "Error 404: No not found",
+        "Interrupt blocked!",
+        "Nice try, Miraa 😜",
+        "Wrong pin!",
+        "Watchdog reset!",
+        "Just press Yes ❤️"
+      ];
+
+      // Playful Subtitle Reactions as Miraa Chases the "No" Button
+      const SUBTITLE_REACTIONS = [
+        'Warning: Clicking "No" triggers a non-maskable runaway interrupt.',
+        "ISR_0x01 triggered! That 'No' pin is floating and unreachable 😜",
+        "Watchdog timer says: Only 'Yes 💖' is a valid state for Miraa!",
+        "Look at 'Yes 💖' overclocking its size just for you...",
+        "Hardware lock engaged—press 'Yes 💖' to continue ❤️"
+      ];
+
+      // Celebration Background Flood Phrases
+      const FLOOD_TEXTS = [
+        "I love you ❤️",
+        "I love you, Miraa 💖",
+        "I love you ❤️",
+        "Forever yours, Miraa 💕",
+        "I love you, Miraa 💖",
+        "My whole heart ❤️",
+        "I love you! 💘"
+      ];
+
+      // Shades of Rose, Pink, White & Warm Gold for Dark Burgundy Contrast
+      const LOVE_COLORS = [
+        "#ff2e63",
+        "#ff7597",
+        "#fda4af",
+        "#f43f5e",
+        "#fb7185",
+        "#fbbf24",
+        "#fff1f5"
+      ];
+
+      // DOM References
+      const mainCard = document.getElementById("main-card");
+      const photoFrame = document.getElementById("photo-frame");
+      const subtitleText = document.getElementById("subtitle-text");
+      const yesBtn = document.getElementById("yes-btn");
+      const noBtn = document.getElementById("no-btn");
+      const questionView = document.getElementById("question-view");
+      const celebrationView = document.getElementById("celebration-view");
+      const ambientLayer = document.getElementById("ambient-layer");
+      const loveFloodLayer = document.getElementById("love-flood-layer");
+      const tapBurstLayer = document.getElementById("tap-burst-layer");
+
+      // Runtime State
+      let dodgeCount = 0;
+      let isNoFloating = false;
+      let isCelebrating = false;
+      let lastDodgeTimestamp = 0;
+      let ambientInterval = null;
+      let floodInterval = null;
+
+      /**
+       * Spawns floating ambient hearts & sparkles rising from the bottom
+       */
+      function spawnFloatingHeart(fastCelebration = false) {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+
+        const emojis = fastCelebration
+          ? ["❤️", "💖", "💕", "💗", "💘", "✨", "🌹", "💝"]
+          : ["💕", "💗", "💖", "✨", "🤍"];
+
+        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        const leftVw = Math.random() * 100;
+        const sizePx = fastCelebration
+          ? Math.floor(Math.random() * 20) + 16
+          : Math.floor(Math.random() * 12) + 13;
+        const durationSec = fastCelebration
+          ? (Math.random() * 3.2 + 3.4).toFixed(2)
+          : (Math.random() * 5 + 6.5).toFixed(2);
+        const maxOpacity = fastCelebration ? 0.85 : 0.42;
+
+        heart.style.left = `${leftVw}vw`;
+        heart.style.fontSize = `${sizePx}px`;
+        heart.style.animationDuration = `${durationSec}s`;
+        heart.style.setProperty("--max-opacity", maxOpacity);
+
+        ambientLayer.appendChild(heart);
+
+        setTimeout(() => {
+          if (heart.parentNode) heart.parentNode.removeChild(heart);
+        }, parseFloat(durationSec) * 1000 + 200);
+      }
+
+      function startAmbientHearts(fastCelebration = false) {
+        if (ambientInterval) clearInterval(ambientInterval);
+        for (let i = 0; i < (fastCelebration ? 15 : 7); i++) {
+          setTimeout(() => spawnFloatingHeart(fastCelebration), i * 150);
+        }
+        ambientInterval = setInterval(() => {
+          spawnFloatingHeart(fastCelebration);
+        }, fastCelebration ? 210 : 750);
+      }
+
+      /**
+       * Bounding box overlap helper with safety padding
+       */
+      function rectsOverlap(rectA, rectB, buffer = 22) {
+        return !(
+          rectA.right + buffer < rectB.left ||
+          rectA.left - buffer > rectB.right ||
+          rectA.bottom + buffer < rectB.top ||
+          rectA.top - buffer > rectB.bottom
+        );
+      }
+
+      /**
+       * Triggers the non-maskable runaway interrupt for the "No 🙈" button:
+       * - Clamps coordinates strictly inside visible viewport padding
+       * - Cycles playful embedded phrases
+       * - Smoothly scales up "Yes 💖" up to ~1.45x with brighter glow
+       */
+      function dodgeNoButton(event) {
+        if (isCelebrating) return;
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+
+        // Throttle rapid mousemove triggers slightly so movement stays crisp and readable
+        const now = Date.now();
+        if (now - lastDodgeTimestamp < 120) return;
+        lastDodgeTimestamp = now;
+
+        dodgeCount++;
+
+        // Cycle button text through playful phrases
+        const phrase = NO_DODGE_PHRASES[dodgeCount % NO_DODGE_PHRASES.length];
+        noBtn.textContent = phrase;
+
+        // Update playful subtitle
+        const subIdx = Math.min(Math.floor(dodgeCount / 2), SUBTITLE_REACTIONS.length - 1);
+        subtitleText.textContent = SUBTITLE_REACTIONS[subIdx];
+
+        // Smoothly scale up "Yes 💖" up to ~1.45x and intensify its glow
+        const newScale = Math.min(1 + dodgeCount * 0.065, 1.45);
+        const glowBlur = Math.min(28 + dodgeCount * 4, 54);
+        yesBtn.style.transform = `scale(${newScale.toFixed(3)})`;
+        yesBtn.style.boxShadow = `0 12px ${glowBlur}px rgba(255, 46, 99, 0.78), 0 0 ${Math.round(glowBlur * 0.65)}px rgba(255, 117, 151, 0.62)`;
+
+        // Detach "No" into fixed positioning on first dodge
+        const currentRect = noBtn.getBoundingClientRect();
+        if (!isNoFloating) {
+          document.body.appendChild(noBtn);
+          noBtn.style.position = "fixed";
+          noBtn.style.left = `${currentRect.left}px`;
+          noBtn.style.top = `${currentRect.top}px`;
+          noBtn.style.margin = "0";
+          isNoFloating = true;
+          void noBtn.offsetWidth;
+        }
+
+        const viewportW = window.innerWidth;
+        const viewportH = window.innerHeight;
+        const btnW = noBtn.offsetWidth;
+        const btnH = noBtn.offsetHeight;
+        const margin = 20;
+
+        const minX = margin;
+        const maxX = Math.max(margin, viewportW - btnW - margin);
+        const minY = margin;
+        const maxY = Math.max(margin, viewportH - btnH - margin);
+
+        const yesRect = yesBtn.getBoundingClientRect();
+
+        let targetX = minX;
+        let targetY = minY;
+        let foundSafe = false;
+
+        for (let i = 0; i < 50; i++) {
+          const candX = Math.floor(Math.random() * (maxX - minX + 1)) + minX;
+          const candY = Math.floor(Math.random() * (maxY - minY + 1)) + minY;
+
+          const candRect = {
+            left: candX,
+            top: candY,
+            right: candX + btnW,
+            bottom: candY + btnH
+          };
+
+          const overlapsYes = rectsOverlap(candRect, yesRect, 26);
+          const dist = Math.hypot(candX - currentRect.left, candY - currentRect.top);
+
+          if (!overlapsYes && dist > 65) {
+            targetX = candX;
+            targetY = candY;
+            foundSafe = true;
+            break;
+          }
+        }
+
+        if (!foundSafe) {
+          const corners = [
+            { x: minX, y: minY },
+            { x: maxX, y: minY },
+            { x: minX, y: maxY },
+            { x: maxX, y: maxY }
+          ];
+          corners.sort((a, b) => {
+            const dA = Math.hypot(a.x - yesRect.left, a.y - yesRect.top);
+            const dB = Math.hypot(b.x - yesRect.left, b.y - yesRect.top);
+            return dB - dA;
+          });
+          targetX = corners[0].x;
+          targetY = corners[0].y;
+        }
+
+        noBtn.style.left = `${targetX}px`;
+        noBtn.style.top = `${targetY}px`;
+      }
+
+      /**
+       * Spawns an "I love you ❤️" or "I love you, Miraa 💖" stamp in the background layer
+       */
+      function spawnLoveStamp() {
+        if (!isCelebrating) return;
+
+        // Keep DOM light for smooth 60fps on mobile devices
+        if (loveFloodLayer.childElementCount > 115) {
+          loveFloodLayer.removeChild(loveFloodLayer.firstElementChild);
+        }
+
+        const isMobile = window.innerWidth < 640;
+        const text = FLOOD_TEXTS[Math.floor(Math.random() * FLOOD_TEXTS.length)];
+        const stamp = document.createElement("div");
+        stamp.className = "love-stamp";
+
+        if (Math.random() < 0.45) {
+          stamp.classList.add("font-script");
+        }
+
+        stamp.textContent = text;
+
+        const xVw = Math.random() * 94 + 3;
+        const yVh = Math.random() * 94 + 3;
+        const fontSize = isMobile
+          ? Math.floor(Math.random() * 13) + 13
+          : Math.floor(Math.random() * 18) + 15;
+        const rotation = (Math.random() * 36 - 18).toFixed(1);
+        const color = LOVE_COLORS[Math.floor(Math.random() * LOVE_COLORS.length)];
+
+        stamp.style.left = `${xVw}vw`;
+        stamp.style.top = `${yVh}vh`;
+        stamp.style.fontSize = `${fontSize}px`;
+        stamp.style.color = color;
+        stamp.style.setProperty("--rot", `${rotation}deg`);
+
+        loveFloodLayer.appendChild(stamp);
+      }
+
+      /**
+       * Continuously fills the viewport with "I love you ❤️" & "I love you, Miraa 💖"
+       */
+      function startContinuousLoveFlood() {
+        const isMobile = window.innerWidth < 640;
+        const initialCount = isMobile ? 50 : 78;
+
+        for (let i = 0; i < initialCount; i++) {
+          setTimeout(() => spawnLoveStamp(), i * 30);
+        }
+
+        if (floodInterval) clearInterval(floodInterval);
+        floodInterval = setInterval(() => {
+          spawnLoveStamp();
+        }, 260);
+      }
+
+      /**
+       * Initial heart & sparkle explosion when Miraa clicks "Yes 💖"
+       */
+      function triggerConfettiBurst() {
+        const rect = mainCard.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+        const particles = ["❤️", "💖", "✨", "💕", "💘", "🌹", "🥰", "💝"];
+
+        for (let i = 0; i < 48; i++) {
+          const item = document.createElement("div");
+          item.className = "burst-item";
+          item.textContent = particles[Math.floor(Math.random() * particles.length)];
+          item.style.left = `${originX}px`;
+          item.style.top = `${originY}px`;
+          item.style.fontSize = `${Math.floor(Math.random() * 16) + 16}px`;
+
+          const angle = Math.random() * Math.PI * 2;
+          const velocity = Math.random() * 255 + 95;
+          const tx = Math.cos(angle) * velocity;
+          const ty = Math.sin(angle) * velocity - 40;
+          const rot = (Math.random() - 0.5) * 360;
+
+          item.style.setProperty("--tx", `${tx.toFixed(1)}px`);
+          item.style.setProperty("--ty", `${ty.toFixed(1)}px`);
+          item.style.setProperty("--rot", `${rot.toFixed(1)}deg`);
+
+          document.body.appendChild(item);
+
+          setTimeout(() => {
+            if (item.parentNode) item.parentNode.removeChild(item);
+          }, 1300);
+        }
+      }
+
+      /**
+       * Spawns an immediate burst of "I love you ❤️" text and floating hearts
+       * wherever Miraa taps or clicks on the celebration screen
+       */
+      function spawnTapBurst(x, y) {
+        const burstCount = 7;
+        for (let i = 0; i < burstCount; i++) {
+          const el = document.createElement("div");
+          el.className = "tap-burst-item";
+
+          const isLabel = i === 0 || i === 3;
+          if (isLabel) {
+            el.textContent = i === 0 ? "I love you ❤️" : "I love you, Miraa 💖";
+            el.style.fontSize = `${Math.floor(Math.random() * 5) + 15}px`;
+            el.style.color = LOVE_COLORS[Math.floor(Math.random() * LOVE_COLORS.length)];
+          } else {
+            const hearts = ["❤️", "💖", "💕", "✨", "💘", "💝"];
+            el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            el.style.fontSize = `${Math.floor(Math.random() * 10) + 18}px`;
+          }
+
+          const offsetX = (Math.random() - 0.5) * 52;
+          const offsetY = (Math.random() - 0.5) * 32;
+          const driftX = (Math.random() - 0.5) * 115;
+          const rot = (Math.random() - 0.5) * 28;
+
+          el.style.left = `${x + offsetX}px`;
+          el.style.top = `${y + offsetY}px`;
+          el.style.setProperty("--drift-x", `${driftX.toFixed(1)}px`);
+          el.style.setProperty("--rot", `${rot.toFixed(1)}deg`);
+          el.style.animationDelay = `${i * 40}ms`;
+
+          tapBurstLayer.appendChild(el);
+
+          setTimeout(() => {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 1650);
+        }
+      }
+
+      /**
+       * Transitions smoothly into Screen 2 (Full-Screen Celebration)
+       */
+      function handleYesClick() {
+        if (isCelebrating) return;
+        isCelebrating = true;
+
+        noBtn.style.display = "none";
+
+        mainCard.classList.add("celebrating");
+        photoFrame.classList.add("celebrating-pulse");
+
+        questionView.classList.add("hidden");
+        celebrationView.classList.remove("hidden");
+
+        triggerConfettiBurst();
+        startAmbientHearts(true);
+        startContinuousLoveFlood();
+      }
+
+      // Event Listeners for Runaway "No 🙈" Button
+      ["mouseenter", "mouseover", "touchstart", "click"].forEach((evt) => {
+        noBtn.addEventListener(evt, dodgeNoButton, { passive: false });
+      });
+
+      // Proximity dodge when mouse moves very close to the "No 🙈" button
+      document.addEventListener("mousemove", (e) => {
+        if (isCelebrating) return;
+        const rect = noBtn.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const distance = Math.hypot(e.clientX - centerX, e.clientY - centerY);
+        if (distance < 62) {
+          dodgeNoButton(e);
+        }
+      });
+
+      // Event Listener for "Yes 💖" Button
+      yesBtn.addEventListener("click", handleYesClick);
+
+      // Interactive screen click/tap bursts during celebration
+      document.addEventListener("pointerdown", (e) => {
+        if (!isCelebrating) return;
+        spawnTapBurst(e.clientX, e.clientY);
+      });
+
+      // Keep floating "No 🙈" button strictly inside viewport on window resize
+      window.addEventListener("resize", () => {
+        if (!isNoFloating || isCelebrating) return;
+        const rect = noBtn.getBoundingClientRect();
+        const margin = 20;
+        const clampedX = Math.min(
+          Math.max(margin, rect.left),
+          Math.max(margin, window.innerWidth - noBtn.offsetWidth - margin)
+        );
+        const clampedY = Math.min(
+          Math.max(margin, rect.top),
+          Math.max(margin, window.innerHeight - noBtn.offsetHeight - margin)
+        );
+        noBtn.style.left = `${clampedX}px`;
+        noBtn.style.top = `${clampedY}px`;
+      });
+
+      // Start initial ambient floating hearts
+      startAmbientHearts(false);
+    })();
+  </script>
+</body>
+</html>
